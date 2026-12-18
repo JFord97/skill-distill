@@ -23,7 +23,7 @@ Get these from the conversation. Ask only for what is missing and cannot be work
 | input | default |
 |---|---|
 | student harness + model | must be named by the user. Check that it answers before going further (step 1) |
-| reference session | the current session: `scripts/extract_session.py --current claude --cwd <dir>` (or `codex`, `omp`) |
+| reference session | the current session: `scripts/extract_session.py --current claude --cwd <dir>` (or `codex`, `omp`). Hermes (frontier teachers such as `gpt-6.3-astra`, `claude-opus-5-5`, `gpt-6.2-sol`, or local GLM): `python3 hermes_distill.py list --model <substring>` then `python3 hermes_distill.py extract --model <name>` (add `--include-active` for sessions with `ended_at IS NULL`) |
 | task prompt | the first user message of the reference, verbatim. Do not improve it: the student gets the same prompt |
 | starting state | the git commit the reference started from (`git rev-list -1 --before=<session start> HEAD`), or `empty` |
 | where the reference's result lives | the reference's working directory |

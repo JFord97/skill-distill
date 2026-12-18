@@ -38,6 +38,24 @@ At the end of a session that went well:
 The teacher follows [`skills/skill-distill/SKILL.md`](skills/skill-distill/SKILL.md). You can watch the
 students work with `tmux attach -t distill-<task>`.
 
+### Hermes sessions (frontier teachers: Astra, Claude, GPT, local GLM)
+
+Hermes keeps every session — including frontier-model chats such as `gpt-6.3-astra`,
+`claude-opus-5-5`, `gpt-6.2-sol` — in `~/.hermes/state.db`. `hermes_distill.py` lists and extracts them,
+records the real teacher model/provider in `run.json`, and writes the reference in time order.
+
+```
+python3 hermes_distill.py list --model astra                 # every astra session, ended or active
+python3 hermes_distill.py list --model gpt-6.3 --status ended
+python3 hermes_distill.py extract --model gpt-6.3-astra       # newest ended astra session
+python3 hermes_distill.py extract --title "Spark Dash" --include-active   # allow ended_at IS NULL
+python3 hermes_distill.py extract --session <id-prefix>
+```
+
+Sessions with `ended_at IS NULL` are shown as `active` and require `--include-active` to extract
+(they may still be in progress, or were abandoned mid-run). Override the DB or runs directory with
+`HERMES_STATE_DB` / `HERMES_DISTILL_RUNS`.
+
 ## What's in it
 
 | path | what |
@@ -47,6 +65,8 @@ students work with `tmux attach -t distill-<task>`.
 | `skills/skill-distill/scripts/extract_session.py` | Claude Code / Codex / omp session log → readable reference (drops system and AGENTS.md text) |
 | `skills/skill-distill/scripts/capture_web.py` | serve a web app, drive it in headless Chromium, save screenshots and errors |
 | `skills/skill-distill/adapters/` | one script per student harness: omp, pi, Codex, Claude Code, opencode |
+| `hermes_distill.py` | Hermes `state.db` → readable reference for frontier-model teacher sessions (Astra/Claude/GPT/local GLM) |
+| `run_trial.py` | run one trial with `hermes chat --oneshot` as the student harness |
 | `skills/skill-distill/templates/student-skill/` | the starting shape of a produced skill |
 | `examples/` | finished runs: the prompt, the produced skill, the ledger, screenshots |
 
